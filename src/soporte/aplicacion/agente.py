@@ -12,12 +12,14 @@ def crear_agente(
     client: SupportsChatGetResponse,
     tienda: str = "Tienda Pixel",
     herramientas: Sequence[Any] = (),
+    proveedores: Sequence[Any] = (),
 ) -> Agent:
     return Agent(
         client=client,
         name="Soporte",
         instructions=instrucciones_para(tienda),
         tools=list(herramientas),
+        context_providers=list(proveedores),  # historial, perfil y políticas (RAG)
     )
 
 

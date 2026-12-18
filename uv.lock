@@ -9,6 +9,20 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "agent-framework-azure-ai-search"
+version = "1.0.0b261208"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "agent-framework-core" },
+    { name = "aiohttp" },
+    { name = "azure-search-documents" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/07/13/828cffdcb70a0fb6cb2bf27cf62aa8252701869b5bacf193b5e43172da55/agent_framework_azure_ai_search-1.0.0b261208.tar.gz", hash = "sha256:23f131dc44f957f9d5860745318dd35b505c59da42b8fa55012f70154efa8d9e", size = 30954, upload-time = "2026-12-08T14:45:56.101Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0d/c3/0ba064778ff43ef68d2e61e2a256ee4f16e2c90cf281657f7f57f52c8dd2/agent_framework_azure_ai_search-1.0.0b261208-py3-none-any.whl", hash = "sha256:57d95d0c7192545b57f0cb304abc92a832e2808b221fdb05c2a26a1dfccf297e", size = 30054, upload-time = "2026-12-08T14:46:25.899Z" },
+]
+
+[[package]]
 name = "agent-framework-core"
 version = "1.28.0"
 source = { registry = "https://pypi.org/simple" }
@@ -298,6 +312,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/d9/39/c0fe0bf8ebcae3dfbd2490718a0a427b5c625f6b81dadad022c38a2f0cc7/azure_identity-1.27.1.tar.gz", hash = "sha256:27f2bab0b12b159128ea9d8c3b4afeb4b15254f042d8935f031f953b27454e23", size = 335193, upload-time = "2026-12-01T18:06:44.605Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/63/d9/30dc4648e8655a1c8bc8961f03e26bb486970a87feb48e8fff0e63630deb/azure_identity-1.27.1-py3-none-any.whl", hash = "sha256:a6b87817ee08c59e79bc082698b247ab26ee9db368322437acb623fb29b21b13", size = 204086, upload-time = "2026-12-01T18:06:46.773Z" },
+]
+
+[[package]]
+name = "azure-search-documents"
+version = "12.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "azure-core" },
+    { name = "isodate" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a8/06/97a6190e93c9b9b4569f891785420c9c6ca52fa3d55d8c358b80c566bd1d/azure_search_documents-12.1.0.tar.gz", hash = "sha256:ba4694c321cd9318ed02dea9078d4fa2f582ae93a33e800c7d7b8f99cb95ac6e", size = 632400, upload-time = "2026-11-11T00:03:18.841Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/50/cc/73f4b7fe9221d863dc7bacb26ed359966a6cbfef83669e2a700fa4d5dac9/azure_search_documents-12.1.0-py3-none-any.whl", hash = "sha256:28b6e56f70822771bc782c4b85ffa9799b1c6e25285a3b965cbd652b29134cfb", size = 485087, upload-time = "2026-11-11T00:03:21.156Z" },
 ]
 
 [[package]]
@@ -2157,6 +2185,9 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+azure-search = [
+    { name = "agent-framework-azure-ai-search" },
+]
 dev = [
     { name = "pre-commit" },
     { name = "pytest" },
@@ -2175,6 +2206,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+azure-search = [{ name = "agent-framework-azure-ai-search", specifier = ">=1.0.0b0" }]
 dev = [
     { name = "pre-commit", specifier = ">=4" },
     { name = "pytest", specifier = ">=8" },

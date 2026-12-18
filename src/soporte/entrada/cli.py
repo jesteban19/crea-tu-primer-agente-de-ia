@@ -38,14 +38,15 @@ def construir_parser() -> argparse.ArgumentParser:
     reporte.add_argument("--formato", choices=sorted(EXPORTADORES), default="csv")
     consulta = sub.add_parser("preguntar", help="Una pregunta al agente")
     consulta.add_argument("pregunta")
-    sub.add_parser("chat", help="Conversa con el agente")
+    chat = sub.add_parser("chat", help="Conversa con el agente")
+    chat.add_argument("--cliente", help="Tu correo: retoma tu conversación anterior")
     return parser
 
 
-async def chat_con_catalogo(agente) -> None:
+async def chat_con_catalogo(agente, cliente: str | None = None) -> None:
     # El servidor MCP vive mientras dura el chat; sus tools se suman a las del agente.
     async with conectar_catalogo() as catalogo:
-        await conversar(agente, tools=catalogo)
+        await conversar(agente, tools=catalogo, cliente=cliente)
 
 
 def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int:
@@ -69,7 +70,7 @@ def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int
         elif args.comando in {"preguntar", "chat"}:
             agente = construir(datos, config, client).agente
             if args.comando == "chat":
-                asyncio.run(chat_con_catalogo(agente))
+                asyncio.run(chat_con_catalogo(agente, args.cliente))
             else:
                 print(asyncio.run(preguntar(agente, args.pregunta)))
         else:

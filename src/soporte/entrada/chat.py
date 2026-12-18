@@ -1,5 +1,6 @@
 """Chat en la terminal: streaming, memoria de la conversación y aprobación humana."""
 
+import re
 from collections.abc import Callable
 from typing import Any
 
@@ -17,8 +18,12 @@ def preguntar_aprobacion(leer: Leer) -> Callable[[str, dict[str, Any]], bool]:
     return decidir
 
 
-async def conversar(agente: Agent, leer: Leer = input, escribir=print, tools=None) -> None:
-    session = agente.create_session()  # una sesión = una conversación con memoria
+async def conversar(
+    agente: Agent, leer: Leer = input, escribir=print, tools=None, cliente: str | None = None
+) -> None:
+    # Mismo session_id = misma conversación, aunque el programa se haya reiniciado.
+    session_id = f"cliente-{re.sub(r'[^a-z0-9]+', '-', cliente.lower())}" if cliente else None
+    session = agente.create_session(session_id=session_id)
     escribir("Asistente listo. Escribe 'salir' para terminar.")
     while (pregunta := leer("Tú: ").strip()).lower() not in {"salir", "exit"}:
         if not pregunta:

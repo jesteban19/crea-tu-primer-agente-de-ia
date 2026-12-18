@@ -1,29 +1,28 @@
-# Módulo 05 · Armería de Tools
+# Módulo 06 · Biblioteca de la Memoria
 
-[← 04 · Forja del Primer Agente](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/04-primer-agente) · [Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [06 · Biblioteca de la Memoria →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/06-memoria)
+[← 05 · Armería de Tools](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/05-tools) · [Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [07 · Consejo Multiagente →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/07-multiagente)
 
-Dale herramientas a tu agente: function tools, tools alojadas, servidores MCP y aprobación humana antes de ejecutar.
+Haz que tu agente recuerde: threads persistentes, context providers y RAG con Azure AI Search.
 
-> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 05**.
-> ¿Vas a empezar este módulo? Parte de la rama [`04-primer-agente`](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/04-primer-agente).
+> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 06**.
+> ¿Vas a empezar este módulo? Parte de la rama [`05-tools`](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/05-tools).
 
-### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/05-armeria-de-tools)
+### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria)
 
 ## Qué construyes
 
-Tools de pedidos, catálogo por MCP y reembolsos con aprobación humana.
+Historial persistente, perfil del cliente y RAG con las políticas de la tienda.
 
 | Lección | Qué haces | Min |
 | --- | --- | ---: |
-| [Function tools](https://workshop-agent.cajaturbo.com/region/05-armeria-de-tools/01-function-tools) | Convierte los casos de uso de ServicioPedidos en tools que el agente puede pedir ejecutar. | 30 |
-| [Tools alojadas en Foundry](https://workshop-agent.cajaturbo.com/region/05-armeria-de-tools/02-tools-alojadas) | Conoce las tools que se ejecutan en Azure AI Foundry, como Code Interpreter y Web Search, y cuándo conviene usarlas. | 20 |
-| [Servidores MCP](https://workshop-agent.cajaturbo.com/region/05-armeria-de-tools/03-servidores-mcp) | Expón el catálogo de productos como un servidor MCP local y conéctalo al chat del agente. | 30 |
-| [Aprobación humana de tools](https://workshop-agent.cajaturbo.com/region/05-armeria-de-tools/04-aprobacion-humana-de-tools) | Pausa el agente antes de registrar un reembolso, pide la aprobación de una persona y cierra el módulo con sus tests. | 25 |
+| [Conversaciones persistentes](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria/01-threads-persistentes) | Guarda el historial de cada cliente en disco con FileHistoryProvider para retomar la conversación después de reiniciar. | 30 |
+| [Context providers](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria/02-context-providers) | Escribe tu propio context provider que aprende el nombre y el correo del cliente y se los recuerda al agente. | 30 |
+| [RAG con Azure AI Search](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria/03-rag-con-azure-ai-search) | Dale al agente las políticas de la tienda con RAG: primero con búsqueda local en Markdown y luego con Azure AI Search. | 40 |
 
 ## Ejecuta esta rama
 
 ```bash
-git clone -b 05-tools https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
+git clone -b 06-memoria https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
 cd soporte-tienda
 uv sync
 cp .env.example .env
@@ -39,22 +38,22 @@ Desde tu carpeta `soporte-tienda`, con tus cambios guardados en un commit:
 ```bash
 git remote add curso https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git   # solo la primera vez
 git fetch curso
-git diff HEAD curso/05-tools -- . ':!.github/README.md'
+git diff HEAD curso/06-memoria -- . ':!.github/README.md'
 ```
 
-Para ver solo lo que cambia en este módulo: [comparar 04-primer-agente con 05-tools](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/compare/04-primer-agente...05-tools).
+Para ver solo lo que cambia en este módulo: [comparar 05-tools con 06-memoria](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/compare/05-tools...06-memoria).
 
-## Jefe del módulo: El Mimic de las Tools
+## Jefe del módulo: El Bibliotecario Olvidadizo
 
-**Reto:** Agente con 3 tools propias.
+**Reto:** Agente que responde sobre tus documentos.
 
-Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/05-armeria-de-tools) y gana la insignia **Armero**.
+Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria) y gana la insignia **Bibliotecario**.
 
 ## Para profundizar
 
-- [Tools en Agent Framework](https://learn.microsoft.com/es-es/agent-framework/agents/tools/)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [Herramientas de Foundry Agent Service](https://learn.microsoft.com/es-es/azure/ai-foundry/agents/how-to/tools/overview)
+- [Conversaciones y memoria](https://learn.microsoft.com/es-es/agent-framework/agents/conversations/)
+- [Azure AI Search](https://learn.microsoft.com/es-es/azure/search/)
+- [RAG en Azure AI Search](https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview)
 
 ---
 
