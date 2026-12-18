@@ -20,6 +20,9 @@ class Config:
     foundry_model: str = ""
     content_safety_endpoint: str = ""
     content_safety_key: str | None = field(default=None, repr=False)
+    log_json: bool = False
+    appinsights: str | None = field(default=None, repr=False)
+    otlp_endpoint: str = ""
 
 
 def cargar_config(usar_dotenv: bool = True) -> Config:
@@ -33,6 +36,9 @@ def cargar_config(usar_dotenv: bool = True) -> Config:
         foundry_model=os.environ.get("FOUNDRY_MODEL", "").strip(),
         content_safety_endpoint=os.environ.get("CONTENT_SAFETY_ENDPOINT", "").strip(),
         content_safety_key=os.environ.get("CONTENT_SAFETY_KEY") or None,
+        log_json=os.environ.get("SOPORTE_LOG_JSON", "false").lower() in {"1", "true", "si"},
+        appinsights=os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING") or None,
+        otlp_endpoint=os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "").strip(),
     )
 
 

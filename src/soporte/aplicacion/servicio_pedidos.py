@@ -6,6 +6,7 @@ from datetime import date
 from ..dominio.errores import PedidoNoEncontradoError
 from ..dominio.modelos import EstadoPedido, Pedido
 from ..dominio.politicas import puede_devolverse
+from .metricas import reembolsos, tracer
 from .puertos import RepositorioPedidos
 
 log = logging.getLogger(__name__)
@@ -17,7 +18,11 @@ class ServicioPedidos:
         self.reembolsos: list[tuple[str, str]] = []  # (pedido, motivo) aprobados
 
     def buscar(self, pedido_id: str) -> Pedido:
-        pedido = self.repo.obtener(pedido_id.strip().upper())
+        # Span propio: aparece dentro del span execute_tool que crea el framework.
+        with tracer.start_as_current_span("repositorio.obtener") as span:
+            span.set_attribute("pedido.id", pedido_id.strip().upper())
+            pedido = self.repo.obtener(pedido_id.strip().upper())
+            span.set_attribute("pedido.encontrado", pedido is not None)
         if pedido is None:
             log.info("Pedido no encontrado: %s", pedido_id)
             raise PedidoNoEncontradoError(pedido_id)
@@ -35,7 +40,8 @@ class ServicioPedidos:
         if not self.puede_devolverse(pedido, hoy):
             return f"El pedido {pedido.id} no cumple la política de devolución (30 días)."
         self.reembolsos.append((pedido.id, motivo))
-        log.info("Reembolso registrado: %s", pedido.id)
+        reembolsos.add(pedido.total)
+        log.info("Reembolso registrado", extra={"pedido": pedido.id})
         return f"Reembolso de {pedido.total:.2f} USD registrado para {pedido.id}."
 
     def resumen(self) -> dict[str, int]:

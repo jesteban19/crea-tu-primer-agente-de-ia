@@ -9,6 +9,7 @@ from ..adaptadores.mcp_cliente import conectar_catalogo
 from ..adaptadores.notificador_consola import notificar_por_consola
 from ..adaptadores.reportes import EXPORTADORES, generar_reporte
 from ..adaptadores.repositorio_json import RepositorioJson
+from ..adaptadores.telemetria import configurar_telemetria
 from ..aplicacion.agente import preguntar
 from ..aplicacion.avisos import avisar_a_todos
 from ..aplicacion.servicio_pedidos import ServicioPedidos
@@ -76,7 +77,7 @@ async def ejecutar_equipo(args, config, client, servicio) -> str:
 def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int:
     args = construir_parser().parse_args(argv)
     config = cargar_config()
-    configurar_logging(config.log_level)
+    configurar_logging(config.log_level, config.log_json)
     servicio = ServicioPedidos(RepositorioJson(datos))
     try:
         if args.comando == "pedido":
@@ -92,6 +93,7 @@ def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int
         elif args.comando == "reporte":
             print(generar_reporte(servicio.repo.listar(), EXPORTADORES[args.formato]))
         elif args.comando in {"preguntar", "chat"}:
+            configurar_telemetria(config)
             agente = construir(datos, config, client).agente
             if args.comando == "chat":
                 asyncio.run(chat_con_catalogo(agente, args.cliente))

@@ -5,6 +5,7 @@ import logging
 from agent_framework import AgentContext, AgentResponse, Message, agent_middleware
 
 from ..dominio.moderacion import Veredicto
+from .metricas import bloqueos
 from .puertos import Moderador
 
 log = logging.getLogger(__name__)
@@ -27,6 +28,7 @@ class ModeradoresEnCadena:
 
 def bloquear(context: AgentContext, motivo: str) -> None:
     log.warning("Bloqueado: %s", motivo)
+    bloqueos.add(1, {"etapa": motivo.split(":")[0]})
     context.result = AgentResponse(
         messages=[Message(role="assistant", contents=[RESPUESTA_BLOQUEO])]
     )
