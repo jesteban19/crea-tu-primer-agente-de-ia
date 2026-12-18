@@ -37,3 +37,16 @@ def test_cli_sin_config_de_foundry_explica_que_falta(monkeypatch, capsys, datos)
     monkeypatch.delenv("FOUNDRY_PROJECT_ENDPOINT", raising=False)
     assert main(["preguntar", "hola"], datos) == 2
     assert "FOUNDRY_PROJECT_ENDPOINT" in capsys.readouterr().out
+
+
+def test_la_app_de_produccion_se_compone(monkeypatch, datos):
+    from fakes import ScriptedChatClient
+
+    from soporte.entrada import servidor
+
+    monkeypatch.setenv("SOPORTE_DATOS", str(datos))
+    monkeypatch.setattr(
+        "soporte.adaptadores.foundry.crear_cliente_foundry", lambda config: ScriptedChatClient("ok")
+    )
+    rutas = {ruta.path for ruta in servidor.crear_app_produccion().routes}
+    assert {"/salud", "/chat", "/chat/{session_id}/aprobacion"} <= rutas

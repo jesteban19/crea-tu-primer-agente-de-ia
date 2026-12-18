@@ -1,0 +1,12 @@
+.venv
+.env
+.git
+.github
+tests
+evals
+reportes
+.memoria
+__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
