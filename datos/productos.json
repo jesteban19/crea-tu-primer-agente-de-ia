@@ -1,0 +1,7 @@
+{
+  "control retro": {"precio": 25.0, "stock": 12},
+  "consola portátil": {"precio": 120.0, "stock": 0},
+  "funda": {"precio": 15.5, "stock": 40},
+  "cartucho de juego": {"precio": 30.0, "stock": 8},
+  "audífonos 8-bit": {"precio": 45.0, "stock": 3}
+}

@@ -2151,6 +2151,7 @@ source = { editable = "." }
 dependencies = [
     { name = "agent-framework-foundry" },
     { name = "azure-identity" },
+    { name = "mcp" },
     { name = "pydantic" },
     { name = "python-dotenv" },
 ]
@@ -2168,6 +2169,7 @@ dev = [
 requires-dist = [
     { name = "agent-framework-foundry", specifier = ">=2.1" },
     { name = "azure-identity", specifier = ">=1.19" },
+    { name = "mcp", specifier = ">=2.2.0,<3" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "python-dotenv", specifier = ">=1.0" },
 ]

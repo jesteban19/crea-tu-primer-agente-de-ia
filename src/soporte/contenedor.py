@@ -7,6 +7,7 @@ from agent_framework import Agent, SupportsChatGetResponse
 
 from .adaptadores.repositorio_json import RepositorioJson
 from .aplicacion.agente import crear_agente
+from .aplicacion.herramientas import crear_herramientas
 from .aplicacion.servicio_pedidos import ServicioPedidos
 from .config import Config
 
@@ -26,4 +27,5 @@ def construir(
 
         client = crear_cliente_foundry(config)
     pedidos = ServicioPedidos(RepositorioJson(datos))
-    return Contenedor(pedidos=pedidos, agente=crear_agente(client, config.nombre_tienda))
+    agente = crear_agente(client, config.nombre_tienda, crear_herramientas(pedidos))
+    return Contenedor(pedidos=pedidos, agente=agente)

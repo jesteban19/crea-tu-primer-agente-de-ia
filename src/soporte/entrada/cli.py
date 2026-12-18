@@ -5,6 +5,7 @@ import asyncio
 import logging
 from pathlib import Path
 
+from ..adaptadores.mcp_cliente import conectar_catalogo
 from ..adaptadores.notificador_consola import notificar_por_consola
 from ..adaptadores.reportes import EXPORTADORES, generar_reporte
 from ..adaptadores.repositorio_json import RepositorioJson
@@ -41,6 +42,12 @@ def construir_parser() -> argparse.ArgumentParser:
     return parser
 
 
+async def chat_con_catalogo(agente) -> None:
+    # El servidor MCP vive mientras dura el chat; sus tools se suman a las del agente.
+    async with conectar_catalogo() as catalogo:
+        await conversar(agente, tools=catalogo)
+
+
 def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int:
     args = construir_parser().parse_args(argv)
     config = cargar_config()
@@ -62,7 +69,7 @@ def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int
         elif args.comando in {"preguntar", "chat"}:
             agente = construir(datos, config, client).agente
             if args.comando == "chat":
-                asyncio.run(conversar(agente))
+                asyncio.run(chat_con_catalogo(agente))
             else:
                 print(asyncio.run(preguntar(agente, args.pregunta)))
         else:

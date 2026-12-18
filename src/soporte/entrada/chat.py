@@ -1,21 +1,36 @@
-"""Chat en la terminal: streaming y una sesión con memoria por conversación."""
+"""Chat en la terminal: streaming, memoria de la conversación y aprobación humana."""
 
 from collections.abc import Callable
+from typing import Any
 
 from agent_framework import Agent
 
-from ..aplicacion.agente import preguntar_en_streaming
+from ..aplicacion.aprobaciones import resolver_aprobaciones
 
 Leer = Callable[[str], str]
 
 
-async def conversar(agente: Agent, leer: Leer = input, escribir=print) -> None:
+def preguntar_aprobacion(leer: Leer) -> Callable[[str, dict[str, Any]], bool]:
+    def decidir(nombre: str, argumentos: dict[str, Any]) -> bool:
+        return leer(f"¿Aprobar {nombre}({argumentos})? [s/N] ").strip().lower() == "s"
+
+    return decidir
+
+
+async def conversar(agente: Agent, leer: Leer = input, escribir=print, tools=None) -> None:
     session = agente.create_session()  # una sesión = una conversación con memoria
     escribir("Asistente listo. Escribe 'salir' para terminar.")
     while (pregunta := leer("Tú: ").strip()).lower() not in {"salir", "exit"}:
         if not pregunta:
             continue
         escribir("Soporte: ", end="", flush=True)
-        async for trozo in preguntar_en_streaming(agente, pregunta, session):
-            escribir(trozo, end="", flush=True)
+        stream = agente.run(pregunta, stream=True, session=session, tools=tools)
+        async for actualizacion in stream:
+            if actualizacion.text:
+                escribir(actualizacion.text, end="", flush=True)
         escribir()
+        # Si el modelo pidió una tool que requiere aprobación, la respuesta quedó en pausa.
+        final = await stream.get_final_response()
+        if final.user_input_requests:
+            final = await resolver_aprobaciones(agente, final, session, preguntar_aprobacion(leer))
+            escribir(f"Soporte: {final.text}")

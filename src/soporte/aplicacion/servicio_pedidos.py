@@ -14,6 +14,7 @@ log = logging.getLogger(__name__)
 class ServicioPedidos:
     def __init__(self, repo: RepositorioPedidos) -> None:
         self.repo = repo
+        self.reembolsos: list[tuple[str, str]] = []  # (pedido, motivo) aprobados
 
     def buscar(self, pedido_id: str) -> Pedido:
         pedido = self.repo.obtener(pedido_id.strip().upper())
@@ -28,6 +29,14 @@ class ServicioPedidos:
 
     def puede_devolverse(self, pedido: Pedido, hoy: date | None = None) -> bool:
         return puede_devolverse(pedido, hoy or date.today())
+
+    def solicitar_reembolso(self, pedido_id: str, motivo: str, hoy: date | None = None) -> str:
+        pedido = self.buscar(pedido_id)
+        if not self.puede_devolverse(pedido, hoy):
+            return f"El pedido {pedido.id} no cumple la política de devolución (30 días)."
+        self.reembolsos.append((pedido.id, motivo))
+        log.info("Reembolso registrado: %s", pedido.id)
+        return f"Reembolso de {pedido.total:.2f} USD registrado para {pedido.id}."
 
     def resumen(self) -> dict[str, int]:
         conteo = {estado.value: 0 for estado in EstadoPedido}

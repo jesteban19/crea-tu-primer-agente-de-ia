@@ -1,14 +1,24 @@
 """El agente de soporte. No sabe qué modelo usa: recibe un chat client."""
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
+from typing import Any
 
 from agent_framework import Agent, AgentSession, SupportsChatGetResponse
 
 from .instrucciones import instrucciones_para
 
 
-def crear_agente(client: SupportsChatGetResponse, tienda: str = "Tienda Pixel") -> Agent:
-    return Agent(client=client, name="Soporte", instructions=instrucciones_para(tienda))
+def crear_agente(
+    client: SupportsChatGetResponse,
+    tienda: str = "Tienda Pixel",
+    herramientas: Sequence[Any] = (),
+) -> Agent:
+    return Agent(
+        client=client,
+        name="Soporte",
+        instructions=instrucciones_para(tienda),
+        tools=list(herramientas),
+    )
 
 
 async def preguntar(agente: Agent, pregunta: str, session: AgentSession | None = None) -> str:
