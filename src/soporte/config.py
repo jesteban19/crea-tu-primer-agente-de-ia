@@ -18,6 +18,8 @@ class Config:
     avisos_token: str | None = field(default=None, repr=False)
     foundry_project_endpoint: str = ""
     foundry_model: str = ""
+    content_safety_endpoint: str = ""
+    content_safety_key: str | None = field(default=None, repr=False)
 
 
 def cargar_config(usar_dotenv: bool = True) -> Config:
@@ -29,6 +31,8 @@ def cargar_config(usar_dotenv: bool = True) -> Config:
         avisos_token=os.environ.get("AVISOS_WEBHOOK_TOKEN") or None,
         foundry_project_endpoint=os.environ.get("FOUNDRY_PROJECT_ENDPOINT", "").strip(),
         foundry_model=os.environ.get("FOUNDRY_MODEL", "").strip(),
+        content_safety_endpoint=os.environ.get("CONTENT_SAFETY_ENDPOINT", "").strip(),
+        content_safety_key=os.environ.get("CONTENT_SAFETY_KEY") or None,
     )
 
 

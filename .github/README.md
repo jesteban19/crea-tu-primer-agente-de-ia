@@ -1,30 +1,30 @@
-# Módulo 07 · Consejo Multiagente
+# Módulo 08 · Muralla de Guardrails
 
-[← 06 · Biblioteca de la Memoria](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/06-memoria) · [Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [08 · Muralla de Guardrails →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/08-guardrails)
+[← 07 · Consejo Multiagente](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/07-multiagente) · [Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [09 · Torre de Observabilidad →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/09-observabilidad)
 
-Coordina varios agentes con workflows: secuencial, concurrente, handoff, group chat y checkpoints.
+Protege tu agente con Azure AI Content Safety, Prompt Shields, middleware de agentes, validación de salidas y human-in-the-loop.
 
-> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 07**.
-> ¿Vas a empezar este módulo? Parte de la rama [`06-memoria`](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/06-memoria).
+> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 08**.
+> ¿Vas a empezar este módulo? Parte de la rama [`07-multiagente`](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/07-multiagente).
 
-### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente)
+### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/08-muralla-de-guardrails)
 
 ## Qué construyes
 
-Triaje con handoff, redacción secuencial, análisis concurrente y comité.
+Moderación en cadena, Content Safety, Prompt Shields, auditoría y salidas validadas.
 
 | Lección | Qué haces | Min |
 | --- | --- | ---: |
-| [Workflows secuenciales](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/01-workflows-secuenciales) | Arma el equipo de soporte: miembros especializados y un workflow secuencial donde un redactor escribe el correo y un revisor ajusta el tono. | 30 |
-| [Concurrencia](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/02-concurrencia) | Analiza un reclamo con tres expertos a la vez (logística, finanzas y legal) y junta sus opiniones. | 25 |
-| [Handoff](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/03-handoff) | Un agente de triaje deriva cada consulta al especialista de pedidos o de devoluciones, cada uno con sus propias tools. | 30 |
-| [Group chat](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/04-group-chat) | Un comité de reembolsos debate por turnos (defensor del cliente y auditor) antes de decidir un caso difícil. | 25 |
-| [Checkpoints](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/05-checkpoints) | Guarda el estado del workflow en cada paso con FileCheckpointStorage y cierra el módulo con los tests del equipo. | 25 |
+| [Azure AI Content Safety](https://workshop-agent.cajaturbo.com/region/08-muralla-de-guardrails/01-azure-ai-content-safety) | Define el puerto Moderador, una primera barrera local con reglas y el adaptador de Azure AI Content Safety. | 30 |
+| [Prompt Shields](https://workshop-agent.cajaturbo.com/region/08-muralla-de-guardrails/02-prompt-shields) | Detecta intentos de jailbreak y prompts inyectados en documentos con la API REST de Prompt Shields. | 25 |
+| [Middleware de agentes](https://workshop-agent.cajaturbo.com/region/08-muralla-de-guardrails/03-middleware-de-agentes) | Conecta los moderadores al agente con un agent middleware que revisa la entrada antes del modelo y la salida antes del cliente. | 30 |
+| [Validación de salidas](https://workshop-agent.cajaturbo.com/region/08-muralla-de-guardrails/04-validacion-de-salidas) | Pide al agente una clasificación en JSON, valídala con Pydantic y reintenta mostrándole el error si no cumple el esquema. | 25 |
+| [Human-in-the-loop](https://workshop-agent.cajaturbo.com/region/08-muralla-de-guardrails/05-human-in-the-loop) | Audita cada tool que ejecuta el agente con un function middleware y cierra el módulo con los tests de guardrails. | 20 |
 
 ## Ejecuta esta rama
 
 ```bash
-git clone -b 07-multiagente https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
+git clone -b 08-guardrails https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
 cd soporte-tienda
 uv sync
 cp .env.example .env
@@ -40,21 +40,22 @@ Desde tu carpeta `soporte-tienda`, con tus cambios guardados en un commit:
 ```bash
 git remote add curso https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git   # solo la primera vez
 git fetch curso
-git diff HEAD curso/07-multiagente -- . ':!.github/README.md'
+git diff HEAD curso/08-guardrails -- . ':!.github/README.md'
 ```
 
-Para ver solo lo que cambia en este módulo: [comparar 06-memoria con 07-multiagente](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/compare/06-memoria...07-multiagente).
+Para ver solo lo que cambia en este módulo: [comparar 07-multiagente con 08-guardrails](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/compare/07-multiagente...08-guardrails).
 
-## Jefe del módulo: El Consejo Discordante
+## Jefe del módulo: El Jailbreaker
 
-**Reto:** Equipo de 3 agentes coordinados.
+**Reto:** Agente que bloquea jailbreaks y datos sensibles.
 
-Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente) y gana la insignia **Estratega**.
+Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/08-muralla-de-guardrails) y gana la insignia **Guardián**.
 
 ## Para profundizar
 
-- [Workflows de Agent Framework](https://learn.microsoft.com/es-es/agent-framework/workflows/)
-- [Orquestaciones](https://learn.microsoft.com/es-es/agent-framework/workflows/orchestrations/)
+- [Azure AI Content Safety](https://learn.microsoft.com/es-es/azure/ai-services/content-safety/)
+- [Prompt Shields](https://learn.microsoft.com/es-es/azure/ai-services/content-safety/concepts/jailbreak-detection)
+- [Middleware en Agent Framework](https://learn.microsoft.com/es-es/agent-framework/agents/middleware/)
 
 ---
 

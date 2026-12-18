@@ -281,6 +281,19 @@ wheels = [
 ]
 
 [[package]]
+name = "azure-ai-contentsafety"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "azure-core" },
+    { name = "isodate" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/08/e9/c069efade0e4976d96208306f1cf0803838cdb0b60e00a2a96bd20806bff/azure-ai-contentsafety-1.0.0.tar.gz", hash = "sha256:052731bd1419a720fa00910f46bf3428c4e5bd05280da7393d0c8106d46cc6d7", size = 63806, upload-time = "2023-12-12T08:36:25.337Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/36/39/cbb3ff28ad09434a1be7803b2846077bc3b23a8232beb489962fc818fe21/azure_ai_contentsafety-1.0.0-py3-none-any.whl", hash = "sha256:e1c5574a541f9290fdd071d23535e14b1f463af231a6f0ac0f917e125f0463cf", size = 61328, upload-time = "2023-12-12T08:36:27.568Z" },
+]
+
+[[package]]
 name = "azure-ai-projects"
 version = "2.12.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2191,7 +2204,9 @@ source = { editable = "." }
 dependencies = [
     { name = "agent-framework-foundry" },
     { name = "agent-framework-orchestrations" },
+    { name = "azure-ai-contentsafety" },
     { name = "azure-identity" },
+    { name = "httpx" },
     { name = "mcp" },
     { name = "pydantic" },
     { name = "python-dotenv" },
@@ -2213,7 +2228,9 @@ dev = [
 requires-dist = [
     { name = "agent-framework-foundry", specifier = ">=2.1" },
     { name = "agent-framework-orchestrations", specifier = ">=1.4" },
+    { name = "azure-ai-contentsafety", specifier = ">=1.0" },
     { name = "azure-identity", specifier = ">=1.19" },
+    { name = "httpx", specifier = ">=0.27" },
     { name = "mcp", specifier = ">=2.2.0,<3" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "python-dotenv", specifier = ">=1.0" },

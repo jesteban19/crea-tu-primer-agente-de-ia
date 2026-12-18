@@ -6,8 +6,11 @@ from pathlib import Path
 from agent_framework import Agent, FileHistoryProvider, SupportsChatGetResponse
 
 from .adaptadores.conocimiento_local import ConocimientoEnArchivos
+from .adaptadores.moderador_reglas import ModeradorPorReglas
 from .adaptadores.repositorio_json import RepositorioJson
 from .aplicacion.agente import crear_agente
+from .aplicacion.auditoria import RegistroAuditoria
+from .aplicacion.guardrails import ModeradoresEnCadena, crear_guardia
 from .aplicacion.herramientas import crear_herramientas
 from .aplicacion.memoria import PerfilClienteProvider
 from .aplicacion.rag import PoliticasProvider
@@ -19,6 +22,22 @@ from .config import Config
 class Contenedor:
     pedidos: ServicioPedidos
     agente: Agent
+    auditoria: RegistroAuditoria
+
+
+def crear_moderador(config: Config) -> ModeradoresEnCadena:
+    """Reglas locales siempre; Azure AI Content Safety y Prompt Shields si están configurados."""
+    moderadores = [ModeradorPorReglas()]
+    if config.content_safety_endpoint and config.content_safety_key:
+        from .adaptadores.content_safety import ModeradorContentSafety
+        from .adaptadores.prompt_shields import ModeradorPromptShields
+
+        endpoint, key = config.content_safety_endpoint, config.content_safety_key
+        moderadores += [
+            ModeradorContentSafety(endpoint, key),
+            ModeradorPromptShields(endpoint, key),
+        ]
+    return ModeradoresEnCadena(*moderadores)
 
 
 def construir(
@@ -39,5 +58,8 @@ def construir(
         PerfilClienteProvider(),
         PoliticasProvider(ConocimientoEnArchivos(conocimiento)),
     ]
-    agente = crear_agente(client, config.nombre_tienda, crear_herramientas(pedidos), proveedores)
-    return Contenedor(pedidos=pedidos, agente=agente)
+    auditoria = RegistroAuditoria()
+    middleware = [crear_guardia(crear_moderador(config)), auditoria.middleware()]
+    herramientas = crear_herramientas(pedidos)
+    agente = crear_agente(client, config.nombre_tienda, herramientas, proveedores, middleware)
+    return Contenedor(pedidos=pedidos, agente=agente, auditoria=auditoria)

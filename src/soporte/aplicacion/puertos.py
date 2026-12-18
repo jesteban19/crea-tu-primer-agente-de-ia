@@ -9,6 +9,7 @@ from typing import Protocol
 
 from ..dominio.conocimiento import Fragmento
 from ..dominio.modelos import Pedido
+from ..dominio.moderacion import Veredicto
 
 
 class RepositorioPedidos(Protocol):
@@ -18,6 +19,10 @@ class RepositorioPedidos(Protocol):
 
 class BaseConocimiento(Protocol):
     def buscar(self, consulta: str, top_k: int = 2) -> list[Fragmento]: ...
+
+
+class Moderador(Protocol):
+    async def revisar(self, texto: str) -> Veredicto: ...
 
 
 Notificador = Callable[[Pedido], Awaitable[str]]

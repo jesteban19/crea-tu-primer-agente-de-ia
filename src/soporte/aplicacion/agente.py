@@ -13,6 +13,7 @@ def crear_agente(
     tienda: str = "Tienda Pixel",
     herramientas: Sequence[Any] = (),
     proveedores: Sequence[Any] = (),
+    middleware: Sequence[Any] = (),
 ) -> Agent:
     return Agent(
         client=client,
@@ -20,6 +21,7 @@ def crear_agente(
         instructions=instrucciones_para(tienda),
         tools=list(herramientas),
         context_providers=list(proveedores),  # historial, perfil y políticas (RAG)
+        middleware=list(middleware),  # guardrails y auditoría
     )
 
 
