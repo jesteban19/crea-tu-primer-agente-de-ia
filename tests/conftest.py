@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from soporte.repositorio import RepositorioJson
-from soporte.servicio import ServicioPedidos
+from soporte.adaptadores.repositorio_json import RepositorioJson
+from soporte.aplicacion.servicio_pedidos import ServicioPedidos
 
 RAIZ = Path(__file__).parents[1]
 

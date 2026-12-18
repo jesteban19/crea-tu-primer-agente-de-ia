@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from soporte.modelos import EstadoPedido, Pedido
+from soporte.dominio.modelos import EstadoPedido, Pedido
 
 BASE = {
     "id": "A1001",

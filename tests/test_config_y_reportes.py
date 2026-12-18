@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from soporte.cli import main
+from soporte.adaptadores.reportes import ExportadorCsv, ExportadorJson, generar_reporte
 from soporte.config import ConfigError, cargar_config, enmascarar, exigir
-from soporte.reportes import ExportadorCsv, ExportadorJson, generar_reporte
+from soporte.entrada.cli import main
 
 RAIZ = Path(__file__).parents[1]
 

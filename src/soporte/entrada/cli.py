@@ -1,20 +1,19 @@
-"""Punto de entrada: el comando `soporte`."""
+"""Entrada: el comando `soporte` traduce la terminal a casos de uso."""
 
 import argparse
 import asyncio
 import logging
 from pathlib import Path
 
-from .config import cargar_config
-from .errores import SoporteError
-from .notificaciones import avisar_a_todos, notificar_por_consola
-from .registro import configurar_logging
-from .reportes import EXPORTADORES, generar_reporte
-from .repositorio import RepositorioJson
-from .servicio import ServicioPedidos
+from ..adaptadores.notificador_consola import notificar_por_consola
+from ..adaptadores.reportes import EXPORTADORES, generar_reporte
+from ..aplicacion.avisos import avisar_a_todos
+from ..config import cargar_config
+from ..contenedor import construir
+from ..dominio.errores import SoporteError
+from ..registro import configurar_logging
 
 log = logging.getLogger("soporte")
-
 DATOS = Path("datos/pedidos.json")
 
 
@@ -32,6 +31,8 @@ def construir_parser() -> argparse.ArgumentParser:
     sub.add_parser("avisar", help="Avisa a los clientes con pedidos enviados")
     reporte = sub.add_parser("reporte", help="Exporta todos los pedidos")
     reporte.add_argument("--formato", choices=sorted(EXPORTADORES), default="csv")
+    preguntar = sub.add_parser("preguntar", help="Haz una consulta al asistente")
+    preguntar.add_argument("pregunta")
     return parser
 
 
@@ -39,7 +40,8 @@ def main(argv: list[str] | None = None, datos: Path = DATOS) -> int:
     args = construir_parser().parse_args(argv)
     config = cargar_config()
     configurar_logging(config.log_level)
-    servicio = ServicioPedidos(RepositorioJson(datos))
+    app = construir(datos)
+    servicio = app.pedidos
     try:
         if args.comando == "pedido":
             p = servicio.buscar(args.id)
@@ -53,6 +55,8 @@ def main(argv: list[str] | None = None, datos: Path = DATOS) -> int:
                 print(linea)
         elif args.comando == "reporte":
             print(generar_reporte(servicio.repo.listar(), EXPORTADORES[args.formato]))
+        elif args.comando == "preguntar":
+            print(asyncio.run(app.consultas.responder(args.pregunta)))
         else:
             print(saludo(config.nombre_tienda))
     except SoporteError as e:

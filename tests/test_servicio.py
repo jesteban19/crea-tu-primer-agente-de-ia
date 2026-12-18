@@ -5,8 +5,8 @@ from datetime import date
 
 import pytest
 
-from soporte.errores import PedidoNoEncontradoError
-from soporte.notificaciones import avisar_a_todos
+from soporte.aplicacion.avisos import avisar_a_todos
+from soporte.dominio.errores import PedidoNoEncontradoError
 
 
 def test_buscar_y_errores(servicio, caplog):

@@ -1,4 +1,4 @@
-from soporte.cli import main, saludo
+from soporte.entrada.cli import main, saludo
 
 
 def test_saludo_incluye_la_tienda():

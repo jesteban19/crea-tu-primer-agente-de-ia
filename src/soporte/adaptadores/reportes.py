@@ -5,7 +5,7 @@ import io
 import json
 from typing import Protocol
 
-from .modelos import Pedido
+from ..dominio.modelos import Pedido
 
 
 class Exportador(Protocol):
