@@ -1,31 +1,31 @@
-# Módulo 00 · Campamento base
+# Módulo 01 · Aldea Python
 
-[Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [01 · Aldea Python →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/01-python)
+[← 00 · Campamento base](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/00-entorno) · [Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [02 · Taller del Artesano →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/02-artesano)
 
-Prepara tu equipo de aventurero: Python, Git, entornos virtuales, variables de entorno y Azure CLI. Sin un buen campamento, ninguna expedición llega lejos.
+Domina los fundamentos de Python que usarás en cada agente: tipos, funciones, clases, módulos, excepciones, async/await y Pydantic.
 
-> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 00**.
-> Es el primer módulo: empieza con una carpeta vacía y usa esta rama para comparar.
+> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 01**.
+> ¿Vas a empezar este módulo? Parte de la rama [`00-entorno`](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/00-entorno).
 
-### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/00-campamento-base)
+### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/01-aldea-python)
 
 ## Qué construyes
 
-Proyecto soporte-tienda con uv, configuración por .env y el comando `soporte`.
+Pedidos con Pydantic, excepciones, repositorio con Protocol, async y CLI.
 
 | Lección | Qué haces | Min |
 | --- | --- | ---: |
-| [Instalar Python 3.12+ y uv](https://workshop-agent.cajaturbo.com/region/00-campamento-base/01-instalar-python) | Conoce el proyecto que vas a construir durante todo el taller e instala Python 3.12 y uv. | 15 |
-| [Git y GitHub](https://workshop-agent.cajaturbo.com/region/00-campamento-base/02-git-y-github) | Crea la carpeta del proyecto soporte-tienda, inicializa Git con un .gitignore y súbelo a GitHub. | 20 |
-| [VS Code](https://workshop-agent.cajaturbo.com/region/00-campamento-base/03-vscode) | Prepara VS Code con las extensiones de Python y Ruff para trabajar en soporte-tienda. | 10 |
-| [Entornos virtuales con uv](https://workshop-agent.cajaturbo.com/region/00-campamento-base/04-entornos-virtuales-uv) | Crea el pyproject.toml de soporte-tienda, el paquete src/soporte y el entorno virtual con uv. | 25 |
-| [Variables de entorno, primer comando y primer test](https://workshop-agent.cajaturbo.com/region/00-campamento-base/05-variables-de-entorno) | Lee la configuración desde .env, crea el comando soporte y escribe el primer test con pytest. | 15 |
-| [Azure CLI y suscripción](https://workshop-agent.cajaturbo.com/region/00-campamento-base/06-azure-cli) | Instala Azure CLI e inicia sesión: desde el módulo 04 el agente usará tu identidad, sin claves en el código. | 20 |
+| [Tipos y estructuras de datos](https://workshop-agent.cajaturbo.com/region/01-aldea-python/01-tipos-y-estructuras) | Modela los pedidos de Tienda Pixel: listas, diccionarios, enums y clases con tipos. | 20 |
+| [Funciones y clases](https://workshop-agent.cajaturbo.com/region/01-aldea-python/02-funciones-y-clases) | Escribe ServicioPedidos: una clase con métodos para buscar pedidos, filtrar por cliente y aplicar la política de devoluciones. | 25 |
+| [Módulos, paquetes y type hints](https://workshop-agent.cajaturbo.com/region/01-aldea-python/03-modulos-y-type-hints) | Separa el acceso a datos en repositorio.py y define su contrato con typing.Protocol. | 20 |
+| [Excepciones](https://workshop-agent.cajaturbo.com/region/01-aldea-python/04-excepciones) | Crea errores del dominio y amplía la CLI con subcomandos que los manejan sin romper el programa. | 20 |
+| [async / await](https://workshop-agent.cajaturbo.com/region/01-aldea-python/05-async-await) | Avisa a varios clientes a la vez con asyncio.gather y prueba código async con pytest-asyncio. | 25 |
+| [Pydantic](https://workshop-agent.cajaturbo.com/region/01-aldea-python/06-pydantic) | Valida datos con Pydantic, prueba los casos inválidos con parametrize y cierra el módulo con 13 tests en verde. | 25 |
 
 ## Ejecuta esta rama
 
 ```bash
-git clone -b 00-entorno https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
+git clone -b 01-python https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
 cd soporte-tienda
 uv sync
 cp .env.example .env
@@ -39,19 +39,22 @@ Desde tu carpeta `soporte-tienda`, con tus cambios guardados en un commit:
 ```bash
 git remote add curso https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git   # solo la primera vez
 git fetch curso
-git diff HEAD curso/00-entorno -- . ':!.github/README.md'
+git diff HEAD curso/01-python -- . ':!.github/README.md'
 ```
 
-## Jefe del módulo: El Guardián del Entorno
+Para ver solo lo que cambia en este módulo: [comparar 00-entorno con 01-python](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/compare/00-entorno...01-python).
 
-**Reto:** Repo clonado con entorno activo y un "hola mundo" pasando en pytest.
+## Jefe del módulo: La Serpiente Tipada
 
-Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/00-campamento-base) y gana la insignia **Campamento**.
+**Reto:** CLI de tareas tipada con tests.
+
+Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/01-aldea-python) y gana la insignia **Pythonista**.
 
 ## Para profundizar
 
-- [Python en Microsoft Learn](https://learn.microsoft.com/es-es/training/paths/beginner-python/)
-- [Instalar Azure CLI](https://learn.microsoft.com/es-es/cli/azure/install-azure-cli)
+- [Tutorial oficial de Python](https://docs.python.org/es/3/tutorial/)
+- [Documentación de Pydantic](https://docs.pydantic.dev/latest/)
+- [Python en VS Code](https://learn.microsoft.com/es-es/training/paths/beginner-python/)
 
 ---
 

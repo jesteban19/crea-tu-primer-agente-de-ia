@@ -1,0 +1,11 @@
+[
+  {"id": "A1001", "cliente": "ana@correo.com", "fecha": "2026-11-20", "estado": "entregado",
+   "lineas": [{"producto": "Control retro", "cantidad": 2, "precio": 25.0}]},
+  {"id": "A1002", "cliente": "beto@correo.com", "fecha": "2026-12-10", "estado": "enviado",
+   "lineas": [{"producto": "Consola portátil", "cantidad": 1, "precio": 120.0},
+              {"producto": "Funda", "cantidad": 1, "precio": 15.5}]},
+  {"id": "A1003", "cliente": "ana@correo.com", "fecha": "2026-12-14", "estado": "pendiente",
+   "lineas": [{"producto": "Cartucho de juego", "cantidad": 3, "precio": 30.0}]},
+  {"id": "A1004", "cliente": "carla@correo.com", "fecha": "2026-09-01", "estado": "entregado",
+   "lineas": [{"producto": "Audífonos 8-bit", "cantidad": 1, "precio": 45.0}]}
+]

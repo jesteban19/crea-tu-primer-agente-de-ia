@@ -4,13 +4,13 @@ version = "0.1.0"
 description = "Agente de soporte de Tienda Pixel (Workshop First Agent)"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["python-dotenv>=1.0"]
+dependencies = ["pydantic>=2.9", "python-dotenv>=1.0"]
 
 [project.scripts]
 soporte = "soporte.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8"]
 
 [build-system]
 requires = ["hatchling"]
@@ -22,6 +22,8 @@ packages = ["src/soporte"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 100
