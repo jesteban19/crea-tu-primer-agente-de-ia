@@ -16,6 +16,8 @@ class Config:
     log_level: str = "INFO"
     # repr=False: el token no aparece si alguien imprime la configuración.
     avisos_token: str | None = field(default=None, repr=False)
+    foundry_project_endpoint: str = ""
+    foundry_model: str = ""
 
 
 def cargar_config(usar_dotenv: bool = True) -> Config:
@@ -25,6 +27,8 @@ def cargar_config(usar_dotenv: bool = True) -> Config:
         nombre_tienda=os.environ.get("TIENDA_NOMBRE", "Tienda Pixel"),
         log_level=os.environ.get("SOPORTE_LOG_LEVEL", "INFO").upper(),
         avisos_token=os.environ.get("AVISOS_WEBHOOK_TOKEN") or None,
+        foundry_project_endpoint=os.environ.get("FOUNDRY_PROJECT_ENDPOINT", "").strip(),
+        foundry_model=os.environ.get("FOUNDRY_MODEL", "").strip(),
     )
 
 
@@ -33,6 +37,17 @@ def exigir(valor: str | None, nombre: str) -> str:
     if not valor:
         raise ConfigError(f"Falta {nombre}. Copia .env.example a .env y complétalo.")
     return valor
+
+
+def validar_foundry(config: Config) -> tuple[str, str]:
+    """Devuelve (endpoint, modelo) o explica qué falta."""
+    endpoint = exigir(config.foundry_project_endpoint, "FOUNDRY_PROJECT_ENDPOINT")
+    modelo = exigir(config.foundry_model, "FOUNDRY_MODEL")
+    if not endpoint.startswith("https://") or "/api/projects/" not in endpoint:
+        raise ConfigError(
+            "FOUNDRY_PROJECT_ENDPOINT debe ser el endpoint del proyecto (…/api/projects/…)"
+        )
+    return endpoint, modelo
 
 
 def enmascarar(secreto: str) -> str:

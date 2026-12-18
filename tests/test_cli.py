@@ -18,3 +18,22 @@ def test_comandos_de_pedidos(capsys, datos):
     assert "No existe el pedido A9999" in capsys.readouterr().out
     assert main(["avisar"], datos) == 0
     assert "beto@correo.com" in capsys.readouterr().out
+
+
+def test_cli_preguntar_con_cliente_simulado(capsys, datos):
+    from fakes import ScriptedChatClient
+
+    assert (
+        main(
+            ["preguntar", "¿Abren el sábado?"], datos, ScriptedChatClient("No, de lunes a viernes.")
+        )
+        == 0
+    )
+    assert "No, de lunes a viernes." in capsys.readouterr().out
+
+
+def test_cli_sin_config_de_foundry_explica_que_falta(monkeypatch, capsys, datos):
+    monkeypatch.setattr("soporte.config.load_dotenv", lambda: None)
+    monkeypatch.delenv("FOUNDRY_PROJECT_ENDPOINT", raising=False)
+    assert main(["preguntar", "hola"], datos) == 2
+    assert "FOUNDRY_PROJECT_ENDPOINT" in capsys.readouterr().out

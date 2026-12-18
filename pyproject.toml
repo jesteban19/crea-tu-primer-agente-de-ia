@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "Agente de soporte de Tienda Pixel (Workshop First Agent)"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.9", "python-dotenv>=1.0"]
+dependencies = [
+  "agent-framework-foundry>=2.1",
+  "azure-identity>=1.19",
+  "pydantic>=2.9",
+  "python-dotenv>=1.0",
+]
 
 [project.scripts]
 soporte = "soporte.entrada.cli:main"
@@ -24,6 +29,7 @@ testpaths = ["tests"]
 pythonpath = ["src", "tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning"]
 addopts = "--cov=soporte --cov-report=term-missing --cov-fail-under=85"
 
 [tool.ruff]

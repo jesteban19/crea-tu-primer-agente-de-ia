@@ -40,3 +40,16 @@ def test_exportadores_intercambiables(servicio):
 def test_cli_reporte(capsys, datos):
     assert main(["reporte", "--formato", "json"], datos) == 0
     assert json.loads(capsys.readouterr().out)[1]["id"] == "A1002"
+
+
+def test_validar_foundry():
+    from soporte.config import Config, validar_foundry
+
+    ok = Config(
+        foundry_project_endpoint="https://r.services.ai.azure.com/api/projects/p", foundry_model="m"
+    )
+    assert validar_foundry(ok)[1] == "m"
+    with pytest.raises(ConfigError, match="/api/projects/"):
+        validar_foundry(
+            Config(foundry_project_endpoint="https://r.openai.azure.com/", foundry_model="m")
+        )

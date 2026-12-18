@@ -7,11 +7,15 @@ from pathlib import Path
 
 from ..adaptadores.notificador_consola import notificar_por_consola
 from ..adaptadores.reportes import EXPORTADORES, generar_reporte
+from ..adaptadores.repositorio_json import RepositorioJson
+from ..aplicacion.agente import preguntar
 from ..aplicacion.avisos import avisar_a_todos
-from ..config import cargar_config
+from ..aplicacion.servicio_pedidos import ServicioPedidos
+from ..config import ConfigError, cargar_config
 from ..contenedor import construir
 from ..dominio.errores import SoporteError
 from ..registro import configurar_logging
+from .chat import conversar
 
 log = logging.getLogger("soporte")
 DATOS = Path("datos/pedidos.json")
@@ -31,17 +35,17 @@ def construir_parser() -> argparse.ArgumentParser:
     sub.add_parser("avisar", help="Avisa a los clientes con pedidos enviados")
     reporte = sub.add_parser("reporte", help="Exporta todos los pedidos")
     reporte.add_argument("--formato", choices=sorted(EXPORTADORES), default="csv")
-    preguntar = sub.add_parser("preguntar", help="Haz una consulta al asistente")
-    preguntar.add_argument("pregunta")
+    consulta = sub.add_parser("preguntar", help="Una pregunta al agente")
+    consulta.add_argument("pregunta")
+    sub.add_parser("chat", help="Conversa con el agente")
     return parser
 
 
-def main(argv: list[str] | None = None, datos: Path = DATOS) -> int:
+def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int:
     args = construir_parser().parse_args(argv)
     config = cargar_config()
     configurar_logging(config.log_level)
-    app = construir(datos)
-    servicio = app.pedidos
+    servicio = ServicioPedidos(RepositorioJson(datos))
     try:
         if args.comando == "pedido":
             p = servicio.buscar(args.id)
@@ -55,10 +59,17 @@ def main(argv: list[str] | None = None, datos: Path = DATOS) -> int:
                 print(linea)
         elif args.comando == "reporte":
             print(generar_reporte(servicio.repo.listar(), EXPORTADORES[args.formato]))
-        elif args.comando == "preguntar":
-            print(asyncio.run(app.consultas.responder(args.pregunta)))
+        elif args.comando in {"preguntar", "chat"}:
+            agente = construir(datos, config, client).agente
+            if args.comando == "chat":
+                asyncio.run(conversar(agente))
+            else:
+                print(asyncio.run(preguntar(agente, args.pregunta)))
         else:
             print(saludo(config.nombre_tienda))
+    except ConfigError as e:
+        print(e)
+        return 2
     except SoporteError as e:
         log.warning("Comando fallido: %s", e)
         print(f"Error: {e}")
