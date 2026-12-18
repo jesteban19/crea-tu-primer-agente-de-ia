@@ -1,0 +1,42 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from soporte.cli import main
+from soporte.config import ConfigError, cargar_config, enmascarar, exigir
+from soporte.reportes import ExportadorCsv, ExportadorJson, generar_reporte
+
+RAIZ = Path(__file__).parents[1]
+
+
+def test_config_desde_el_entorno(monkeypatch):
+    monkeypatch.setenv("AVISOS_WEBHOOK_TOKEN", "token-super-secreto-9876")
+    monkeypatch.setenv("SOPORTE_LOG_LEVEL", "debug")
+    config = cargar_config(usar_dotenv=False)
+    assert config.log_level == "DEBUG"
+    assert "super-secreto" not in repr(config)
+    assert enmascarar(config.avisos_token) == "****9876"
+
+
+def test_un_secreto_obligatorio_falla_temprano():
+    with pytest.raises(ConfigError, match="AVISOS_WEBHOOK_TOKEN"):
+        exigir(None, "AVISOS_WEBHOOK_TOKEN")
+
+
+def test_no_hay_secretos_versionados():
+    assert ".env" in (RAIZ / ".gitignore").read_text().splitlines()
+    for linea in (RAIZ / ".env.example").read_text().splitlines():
+        if "TOKEN" in linea or "KEY" in linea:
+            assert linea.endswith("="), f".env.example trae un valor real: {linea}"
+
+
+def test_exportadores_intercambiables(servicio):
+    pedidos = servicio.repo.listar()
+    assert json.loads(generar_reporte(pedidos, ExportadorJson()))[0]["total"] == 50.0
+    assert generar_reporte(pedidos, ExportadorCsv()).splitlines()[1].startswith("A1001,ana@")
+
+
+def test_cli_reporte(capsys, datos):
+    assert main(["reporte", "--formato", "json"], datos) == 0
+    assert json.loads(capsys.readouterr().out)[1]["id"] == "A1002"

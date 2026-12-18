@@ -2,13 +2,18 @@
 
 import argparse
 import asyncio
+import logging
 from pathlib import Path
 
-from .config import nombre_tienda
+from .config import cargar_config
 from .errores import SoporteError
 from .notificaciones import avisar_a_todos, notificar_por_consola
+from .registro import configurar_logging
+from .reportes import EXPORTADORES, generar_reporte
 from .repositorio import RepositorioJson
 from .servicio import ServicioPedidos
+
+log = logging.getLogger("soporte")
 
 DATOS = Path("datos/pedidos.json")
 
@@ -25,11 +30,15 @@ def construir_parser() -> argparse.ArgumentParser:
     cliente = sub.add_parser("cliente", help="Pedidos de un cliente")
     cliente.add_argument("correo")
     sub.add_parser("avisar", help="Avisa a los clientes con pedidos enviados")
+    reporte = sub.add_parser("reporte", help="Exporta todos los pedidos")
+    reporte.add_argument("--formato", choices=sorted(EXPORTADORES), default="csv")
     return parser
 
 
 def main(argv: list[str] | None = None, datos: Path = DATOS) -> int:
     args = construir_parser().parse_args(argv)
+    config = cargar_config()
+    configurar_logging(config.log_level)
     servicio = ServicioPedidos(RepositorioJson(datos))
     try:
         if args.comando == "pedido":
@@ -42,9 +51,12 @@ def main(argv: list[str] | None = None, datos: Path = DATOS) -> int:
             enviados = [p for p in servicio.repo.listar() if p.estado == "enviado"]
             for linea in asyncio.run(avisar_a_todos(enviados, notificar_por_consola)):
                 print(linea)
+        elif args.comando == "reporte":
+            print(generar_reporte(servicio.repo.listar(), EXPORTADORES[args.formato]))
         else:
-            print(saludo(nombre_tienda()))
+            print(saludo(config.nombre_tienda))
     except SoporteError as e:
+        log.warning("Comando fallido: %s", e)
         print(f"Error: {e}")
         return 1
     return 0
