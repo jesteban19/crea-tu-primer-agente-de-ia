@@ -1,28 +1,30 @@
-# Módulo 06 · Biblioteca de la Memoria
+# Módulo 07 · Consejo Multiagente
 
-[← 05 · Armería de Tools](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/05-tools) · [Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [07 · Consejo Multiagente →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/07-multiagente)
+[← 06 · Biblioteca de la Memoria](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/06-memoria) · [Todos los módulos](https://github.com/jesteban19/crea-tu-primer-agente-de-ia#-el-mapa-12-módulos-12-ramas) · [08 · Muralla de Guardrails →](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/08-guardrails)
 
-Haz que tu agente recuerde: threads persistentes, context providers y RAG con Azure AI Search.
+Coordina varios agentes con workflows: secuencial, concurrente, handoff, group chat y checkpoints.
 
-> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 06**.
-> ¿Vas a empezar este módulo? Parte de la rama [`05-tools`](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/05-tools).
+> Esta rama es el proyecto `soporte-tienda` **tal como queda al terminar el módulo 07**.
+> ¿Vas a empezar este módulo? Parte de la rama [`06-memoria`](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/tree/06-memoria).
 
-### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria)
+### [▶ Seguir este módulo en la plataforma](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente)
 
 ## Qué construyes
 
-Historial persistente, perfil del cliente y RAG con las políticas de la tienda.
+Triaje con handoff, redacción secuencial, análisis concurrente y comité.
 
 | Lección | Qué haces | Min |
 | --- | --- | ---: |
-| [Conversaciones persistentes](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria/01-threads-persistentes) | Guarda el historial de cada cliente en disco con FileHistoryProvider para retomar la conversación después de reiniciar. | 30 |
-| [Context providers](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria/02-context-providers) | Escribe tu propio context provider que aprende el nombre y el correo del cliente y se los recuerda al agente. | 30 |
-| [RAG con Azure AI Search](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria/03-rag-con-azure-ai-search) | Dale al agente las políticas de la tienda con RAG: primero con búsqueda local en Markdown y luego con Azure AI Search. | 40 |
+| [Workflows secuenciales](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/01-workflows-secuenciales) | Arma el equipo de soporte: miembros especializados y un workflow secuencial donde un redactor escribe el correo y un revisor ajusta el tono. | 30 |
+| [Concurrencia](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/02-concurrencia) | Analiza un reclamo con tres expertos a la vez (logística, finanzas y legal) y junta sus opiniones. | 25 |
+| [Handoff](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/03-handoff) | Un agente de triaje deriva cada consulta al especialista de pedidos o de devoluciones, cada uno con sus propias tools. | 30 |
+| [Group chat](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/04-group-chat) | Un comité de reembolsos debate por turnos (defensor del cliente y auditor) antes de decidir un caso difícil. | 25 |
+| [Checkpoints](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente/05-checkpoints) | Guarda el estado del workflow en cada paso con FileCheckpointStorage y cierra el módulo con los tests del equipo. | 25 |
 
 ## Ejecuta esta rama
 
 ```bash
-git clone -b 06-memoria https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
+git clone -b 07-multiagente https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git soporte-tienda
 cd soporte-tienda
 uv sync
 cp .env.example .env
@@ -38,22 +40,21 @@ Desde tu carpeta `soporte-tienda`, con tus cambios guardados en un commit:
 ```bash
 git remote add curso https://github.com/jesteban19/crea-tu-primer-agente-de-ia.git   # solo la primera vez
 git fetch curso
-git diff HEAD curso/06-memoria -- . ':!.github/README.md'
+git diff HEAD curso/07-multiagente -- . ':!.github/README.md'
 ```
 
-Para ver solo lo que cambia en este módulo: [comparar 05-tools con 06-memoria](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/compare/05-tools...06-memoria).
+Para ver solo lo que cambia en este módulo: [comparar 06-memoria con 07-multiagente](https://github.com/jesteban19/crea-tu-primer-agente-de-ia/compare/06-memoria...07-multiagente).
 
-## Jefe del módulo: El Bibliotecario Olvidadizo
+## Jefe del módulo: El Consejo Discordante
 
-**Reto:** Agente que responde sobre tus documentos.
+**Reto:** Equipo de 3 agentes coordinados.
 
-Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/06-biblioteca-de-la-memoria) y gana la insignia **Bibliotecario**.
+Véncelo [en la plataforma](https://workshop-agent.cajaturbo.com/region/07-consejo-multiagente) y gana la insignia **Estratega**.
 
 ## Para profundizar
 
-- [Conversaciones y memoria](https://learn.microsoft.com/es-es/agent-framework/agents/conversations/)
-- [Azure AI Search](https://learn.microsoft.com/es-es/azure/search/)
-- [RAG en Azure AI Search](https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview)
+- [Workflows de Agent Framework](https://learn.microsoft.com/es-es/agent-framework/workflows/)
+- [Orquestaciones](https://learn.microsoft.com/es-es/agent-framework/workflows/orchestrations/)
 
 ---
 

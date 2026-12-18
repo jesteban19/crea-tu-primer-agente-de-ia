@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
   "agent-framework-foundry>=2.1",
+  "agent-framework-orchestrations>=1.4",
   "azure-identity>=1.19",
   "mcp>=2.2.0,<3",
   "pydantic>=2.9",

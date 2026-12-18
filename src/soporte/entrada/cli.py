@@ -40,6 +40,10 @@ def construir_parser() -> argparse.ArgumentParser:
     consulta.add_argument("pregunta")
     chat = sub.add_parser("chat", help="Conversa con el agente")
     chat.add_argument("--cliente", help="Tu correo: retoma tu conversación anterior")
+    equipo = sub.add_parser("equipo", help="El triaje deriva tu consulta a un especialista")
+    equipo.add_argument("consulta")
+    reclamo = sub.add_parser("reclamo", help="Logística, finanzas y legal analizan un reclamo")
+    reclamo.add_argument("texto")
     return parser
 
 
@@ -47,6 +51,26 @@ async def chat_con_catalogo(agente, cliente: str | None = None) -> None:
     # El servidor MCP vive mientras dura el chat; sus tools se suman a las del agente.
     async with conectar_catalogo() as catalogo:
         await conversar(agente, tools=catalogo, cliente=cliente)
+
+
+async def ejecutar_equipo(args, config, client, servicio) -> str:
+    from ..aplicacion.equipo.reclamos import analizar_reclamo, crear_analisis
+    from ..aplicacion.equipo.triaje import atender, crear_mesa_de_ayuda
+
+    if client is None:
+        from ..adaptadores.foundry import crear_cliente_foundry
+
+        client = crear_cliente_foundry(config)
+
+    def fabrica(_nombre: str):
+        # El chat client no guarda estado: todos los agentes pueden compartirlo.
+        return client
+
+    if args.comando == "equipo":
+        autor, respuesta = await atender(crear_mesa_de_ayuda(fabrica, servicio), args.consulta)
+        return f"[{autor}] {respuesta}"
+    opiniones = await analizar_reclamo(crear_analisis(fabrica), args.texto)
+    return "\n".join(f"[{quien}] {texto}" for quien, texto in opiniones.items())
 
 
 def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int:
@@ -73,6 +97,8 @@ def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int
                 asyncio.run(chat_con_catalogo(agente, args.cliente))
             else:
                 print(asyncio.run(preguntar(agente, args.pregunta)))
+        elif args.comando in {"equipo", "reclamo"}:
+            print(asyncio.run(ejecutar_equipo(args, config, client, servicio)))
         else:
             print(saludo(config.nombre_tienda))
     except ConfigError as e:
