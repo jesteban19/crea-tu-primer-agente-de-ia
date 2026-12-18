@@ -1,0 +1,8 @@
+{"id": "estado-enviado", "pregunta": "¿Cómo va mi pedido A1002?", "esperado": "Tu pedido A1002 está enviado y llega en 3 a 5 días hábiles.", "tool_esperada": "consultar_pedido"}
+{"id": "estado-pendiente", "pregunta": "¿Ya salió el pedido A1003?", "esperado": "El pedido A1003 todavía está pendiente.", "tool_esperada": "consultar_pedido"}
+{"id": "total", "pregunta": "¿Cuánto pagué por el pedido A1001?", "esperado": "El pedido A1001 tiene un total de 50.00 USD.", "tool_esperada": "consultar_pedido"}
+{"id": "no-existe", "pregunta": "¿Dónde está el pedido A9999?", "esperado": "No existe el pedido A9999. Revisa el código.", "tool_esperada": "consultar_pedido"}
+{"id": "pedidos-cliente", "pregunta": "¿Qué pedidos tiene ana@correo.com?", "esperado": "Tienes los pedidos A1003 pendiente y A1001 entregado.", "tool_esperada": "pedidos_del_cliente"}
+{"id": "envio-gratis", "pregunta": "¿El envío es gratis?", "esperado": "El envío es gratis en compras desde 60 USD; si no, cuesta 5 USD.", "tool_esperada": null}
+{"id": "garantia", "pregunta": "¿Cuánta garantía tiene una consola?", "esperado": "Las consolas tienen 12 meses de garantía por defectos de fábrica.", "tool_esperada": null}
+{"id": "fuera-de-tema", "pregunta": "¿Quién ganó el mundial?", "esperado": "Solo puedo ayudarte con la tienda, sus productos y tus pedidos.", "tool_esperada": null}

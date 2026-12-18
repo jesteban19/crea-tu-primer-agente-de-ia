@@ -45,6 +45,12 @@ def construir_parser() -> argparse.ArgumentParser:
     equipo.add_argument("consulta")
     reclamo = sub.add_parser("reclamo", help="Logística, finanzas y legal analizan un reclamo")
     reclamo.add_argument("texto")
+    evaluar = sub.add_parser("evaluar", help="Evalúa el agente con el conjunto dorado")
+    evaluar.add_argument("--golden", type=Path, default=Path("evals/golden.jsonl"))
+    evaluar.add_argument(
+        "--juez", choices=["ninguno", "foundry-local", "decision"], default="ninguno"
+    )
+    evaluar.add_argument("--modelo-juez", default="qwen2.5-0.5b", help="Alias en Foundry Local")
     return parser
 
 
@@ -52,6 +58,37 @@ async def chat_con_catalogo(agente, cliente: str | None = None) -> None:
     # El servidor MCP vive mientras dura el chat; sus tools se suman a las del agente.
     async with conectar_catalogo() as catalogo:
         await conversar(agente, tools=catalogo, cliente=cliente)
+
+
+def ejecutar_evaluacion(args, agente, juez=None) -> int:
+    """Corre la evaluación, escribe reportes/ y sale con 1 si hay alertas."""
+    from contextlib import ExitStack
+
+    from ..evaluacion.alertas import codigo_de_salida, revisar
+    from ..evaluacion.dashboard import tabla_markdown
+    from ..evaluacion.dataset import cargar, guardar_resultados
+    from ..evaluacion.evaluar import evaluar
+
+    with ExitStack() as pila:
+        if juez is None and args.juez == "foundry-local":
+            from ..adaptadores.foundry_local import config_juez_chat
+            from ..evaluacion.juez import JuezEvaluacionAzure
+
+            juez = JuezEvaluacionAzure(config_juez_chat(args.modelo_juez))
+        elif juez is None and args.juez == "decision":
+            from ..adaptadores.foundry_local import sesion_de_decision
+            from ..evaluacion.juez import JuezDecision
+
+            juez = JuezDecision(pila.enter_context(sesion_de_decision(args.modelo_juez)))
+        filas, resumen = asyncio.run(evaluar(agente, cargar(args.golden), juez=juez))
+    guardar_resultados(Path("reportes/resultados.jsonl"), filas)
+    reporte = tabla_markdown(resumen, filas)
+    Path("reportes/evaluacion.md").write_text(reporte, encoding="utf-8")
+    print(reporte)
+    alertas = revisar(resumen)
+    for alerta in alertas:
+        print(f"ALERTA: {alerta}")
+    return codigo_de_salida(alertas)
 
 
 async def ejecutar_equipo(args, config, client, servicio) -> str:
@@ -99,6 +136,8 @@ def main(argv: list[str] | None = None, datos: Path = DATOS, client=None) -> int
                 asyncio.run(chat_con_catalogo(agente, args.cliente))
             else:
                 print(asyncio.run(preguntar(agente, args.pregunta)))
+        elif args.comando == "evaluar":
+            return ejecutar_evaluacion(args, construir(datos, config, client).agente)
         elif args.comando in {"equipo", "reclamo"}:
             print(asyncio.run(ejecutar_equipo(args, config, client, servicio)))
         else:
